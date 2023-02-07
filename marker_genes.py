@@ -1,7 +1,7 @@
 import pandas as pd
 
 
-csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/mouse/buccal/Top30genes_Mouse_Buccal.csv', index_col='Unnamed: 0')
+csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/mouse/tongue/Top30genes_Mouse_Tongue.csv', index_col='Unnamed: 0')
 
 
 marker_genes={
