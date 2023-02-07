@@ -26,9 +26,16 @@ marker_genes_mouse={
         'Pericytes': ['Rgs5', 'Notch3'], 
         'Schwann cells': ['Plp1', 'Sox10', 'Foxd3']}
 
-for cell_type, genes in marker_genes_mouse.items():
-    matches = csv.columns[csv.isin(genes).any(axis=0)]
-    print(f"Cell type: {cell_type}")
-    print(matches, '\n')
+type_csv=input('The csv is from human? y or another key')
+if type_csv == 'y':
+    for cell_type, genes in marker_genes.items():
+        matches = csv.columns[csv.isin(genes).any(axis=0)]
+        print(f"Cell type: {cell_type}")
+        print(matches, '\n')
+else:
+    for cell_type, genes in marker_genes_mouse.items():
+        matches = csv.columns[csv.isin(genes).any(axis=0)]
+        print(f"Cell type: {cell_type}")
+        print(matches, '\n')
 print(len(csv.columns))
 
