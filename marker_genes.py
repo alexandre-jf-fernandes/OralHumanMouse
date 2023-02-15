@@ -1,30 +1,31 @@
 import pandas as pd
 
-
-csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/Top30genes_Human_Buccal.csv', index_col='Unnamed: 0')
+#path=input('File?')
+csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/Top50genes_Human_Buccal_2nd.csv', index_col='Unnamed: 0')
 
 
 marker_genes={
-        'Epidermal cells': ["KRT5",	"KRT14", "EPCAM", "KRT15"],
-        'Fibroblasts and fibroblast-like cells':["PDGFRA","TWIST2","LUM","COL3A1","DCN","COL1A1","GSN"],
-        'Immune cells':["PTPRC","FCER1G","CD74","TYROBP","CD52","H2-AB1","LYZ2","H2-AA","CTSS","H2-EB1"],
-        'Vascular cells':["PECAM1","LYVE1","FABP4","EGFL7","TSPAN13","IFITM3","IGFBP7","CLDN5","ESAM","GNG11","ECSCR"],
-        'Neural-crest derived cells':["SEPP1","SEC11C","BACE2","SLC24A5","NPY"],
-        'Erythrocytes':["HBB-BS","HBA-A1","HBA-A2","ALAS2"],
-        'Skeletal muscle':["PAX7","DES"],
-        'Pericytes':["RGS5","NOTCH3"],
-        'Schwann cells':["PLP1","SOX10","FOXD3"]
-    }
+         'Epithelial cells': ['LGALS7', 'KRT5', 'KRT14', 'PERP', 'SFN', 'EPCAM', 'KRT19', 'PERP', 'KRT8', 'KRT18'], 
+         'Fibroblasts': ['PTN', 'DCN', 'LUM', 'COL3A1', 'THY1', 'PDGFRA', 'COL1A1', 'GSN', 'MFAP5', 'APCDD1', 'POSTN'], 
+         'Immune cells': ['PTPRC', 'CD52', 'CD74', 'CD68', 'TYROBP', 'SRGN'], 
+         'Vascular cells': ['PECAM1', 'TIE1', 'ENTPD1', 'FLT4'], 
+         'Muscle cells': ['DES', 'PAX7', 'PAX3', 'MYL1', 'MYLPF', 'TNNI2', 'TNNC2', 'TNNT3', 'GNAS', 'TPM2'], 
+         'Mural cells': ['RGS5', 'ACTA2', 'PECAM1', 'NOTCH3', 'PDGFRB'], 
+         'Erythrocytes': ['HBE1', 'HBZ', 'HBG2', 'HBG1', 'HBA2', 'HBA1', 'MT1G', 'ALAS2'], 
+         'Chondrocytes': ['SOX5', 'SOX6', 'SOX9', 'COL2A1', 'COL9A3', 'PDGFRA', 'MIA'], 
+         'Schwann cells': ['MPZ', 'PLP1', 'SOX10', 'CRYAB', 'MAL'], 
+         'Salivary gland cells': ['MUC5B', 'CD24A', 'KRT8', 'KRT18', 'BPIFB2', 'BPIFA2']}
 marker_genes_mouse={
-        'Epidermal cells': ['Krt5', 'Krt14', 'Epcam', 'Krt15'], 
-        'Fibroblasts and fibroblast-like cells': ['Pdgfra', 'Twist2', 'Lum', 'Col3A1', 'Dcn', 'Col1A1', 'Gsn'], 
-        'Immune cells': ['Ptprc', 'Fcer1G', 'Cd74', 'Tyrobp', 'Cd52', 'H2-Ab1', 'Lyz2', 'H2-Aa', 'Ctss', 'H2-Eb1'], 
-        'Vascular cells': ['Pecam1', 'Lyve1', 'Fabp4', 'Egfl7', 'Tspan13', 'Ifitm3', 'Igfbp7', 'Cldn5', 'Esam', 'Gng11', 'Ecscr'], 
-        'Neural-crest derived cells': ['Sepp1', 'Sec11C', 'Bace2', 'Slc24A5', 'Npy'], 
-        'Erythrocytes': ['Hbb-Bs', 'Hba-A1', 'Hba-A2', 'Alas2'], 
-        'Skeletal muscle': ['Pax7', 'Des'], 
-        'Pericytes': ['Rgs5', 'Notch3'], 
-        'Schwann cells': ['Plp1', 'Sox10', 'Foxd3']}
+        'Epithelial cells': ['Lgals7','Krt5','Krt14','Perp','Sfn','Epcam','Krt19','Perp','Krt8','Krt18'], 
+        'Fibroblasts': ['Ptn','Dcn','Lum','Col3a1','Thy1','Pdgfra','Col1a1','Gsn','Mfap5','Apcdd1','Postn'], 
+        'Immune cells': ['Ptprc','Cd52','Cd74','Cd68','Tyrobp','Srgn',], 
+        'Vascular cells': ['Pecam1','Tie1','Entpd1','Flt4',], 
+        'Muscle cells':['Des','Pax7','Pax3','Myl1','Mylpf','Tnni2','Tnnc2','Tnnt3','Gnas','Tpm2'],
+        'Mural cells':['Rgs5','Acta2','Pecam1','Notch3','Pdgfrb'],
+        'Erythrocytes': ['Hbe1','Hbz','Hbg2','Hbg1','Hba2','Hba1','Mt1g','Alas2'], 
+        'Chondrocytes':['Sox5','Sox6','Sox9','Col2a1','Col9a3','Pdgfra','Mia'],
+        'Schwann cells': ['Mpz','Plp1','Sox10','Cryab','Mal'],
+        'Salivary gland cells':['Muc5b','Cd24a','Krt8','Krt18','Bpifb2','Bpifa2',]}
 
 type_csv=input('The csv is from human? y or another key')
 if type_csv == 'y':
