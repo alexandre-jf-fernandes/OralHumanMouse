@@ -1,7 +1,7 @@
 import pandas as pd
 
 #path=input('File?')
-csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/Top50genes_Human_Buccal_2nd.csv', index_col='Unnamed: 0')
+csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/Top50genes_Human_Buccal.csv', index_col='Unnamed: 0')
 
 
 marker_genes={
@@ -9,12 +9,12 @@ marker_genes={
          'Fibroblasts': ['PTN', 'DCN', 'LUM', 'COL3A1', 'THY1', 'PDGFRA', 'COL1A1', 'GSN', 'MFAP5', 'APCDD1', 'POSTN'], 
          'Immune cells': ['PTPRC', 'CD52', 'CD74', 'CD68', 'TYROBP', 'SRGN'], 
          'Vascular cells': ['PECAM1', 'TIE1', 'ENTPD1', 'FLT4'], 
-         'Muscle cells': ['DES', 'PAX7', 'PAX3', 'MYL1', 'MYLPF', 'TNNI2', 'TNNC2', 'TNNT3', 'GNAS', 'TPM2'], 
+         'Endothelial cells': ['CD34', 'TEK', 'VWF', 'ACE'],
+         'Muscle cells': ['DES', 'PAX3', 'MYL1', 'MYLPF', 'TNNI2', 'TNNC2', 'TNNT3', 'GNAS', 'TPM2'], 
          'Mural cells': ['RGS5', 'ACTA2', 'PECAM1', 'NOTCH3', 'PDGFRB'], 
          'Erythrocytes': ['HBE1', 'HBZ', 'HBG2', 'HBG1', 'HBA2', 'HBA1', 'MT1G', 'ALAS2'], 
          'Chondrocytes': ['SOX5', 'SOX6', 'SOX9', 'COL2A1', 'COL9A3', 'PDGFRA', 'MIA'], 
-         'Schwann cells': ['MPZ', 'PLP1', 'SOX10', 'CRYAB', 'MAL'], 
-         'Salivary gland cells': ['MUC5B', 'CD24A', 'KRT8', 'KRT18', 'BPIFB2', 'BPIFA2']}
+         'Schwann cells': ['MPZ', 'PLP1', 'SOX10', 'CRYAB', 'MAL'], }
 marker_genes_mouse={
         'Epithelial cells': ['Lgals7','Krt5','Krt14','Perp','Sfn','Epcam','Krt19','Perp','Krt8','Krt18'], 
         'Fibroblasts': ['Ptn','Dcn','Lum','Col3a1','Thy1','Pdgfra','Col1a1','Gsn','Mfap5','Apcdd1','Postn'], 
