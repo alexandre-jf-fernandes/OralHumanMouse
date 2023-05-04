@@ -27,6 +27,19 @@ marker_genes_mouse={
         'Schwann cells': ['Mpz','Plp1','Sox10','Cryab','Mal'],
         'Salivary gland cells':['Muc5b','Cd24a','Krt8','Krt18','Bpifb2','Bpifa2',]}
 
+
+epi_list={
+    'Proliferative':['Top2a','Mki67','Cdc20','Tp2','Ccdc3','Gmnn'],
+    'Basal cells':['Cxcl14','Krt19','Col7a1','Dsc2','Dsc3','Krt6a','Krt5','Krt14','Krt16','Cdh3','Cd44','Krt15','Itgb4','Col17a1','Col17a2'],
+    'Myoepithelial ':['Acta2','Tgln'],
+    'Luminal':['Xbp1','Upk3a','Upk3b','Upk2','Upk1a','Upk1b','Pparg','Krt20','Gata3','Foxa1','Fgfr3','Erbb3','Erbb2','Cyp2j2','Snx31'],
+    'Proliferative':['Ki67','Krt13','Adam','Odam','Krt76','Krt1','Krt2','Krt4','Krt23','Krt6a','Krt6b','Krtdap'],
+    'Quiscent region':['Lrig1','Sox2','Sox9'],
+    'Suprabasal':['Lgfbp5','Krt23'],
+    'stem cells':['Bmi1','Ascl2','Tfcp2l1','Procr','Patz1'],
+    'Neuroglia':['Sox10','Plp1','Gfap','S100b'],
+    'Cycling cells':['Lor','Flg','Itga6','Wnt3a','Wnt10a','Wnt4','Sbsn','Dmkn','Lgr6','Gli1','Lef1']}
+
 type_csv=input('The csv is from human? y or another key')
 if type_csv == 'y':
     for cell_type, genes in marker_genes.items():
@@ -39,4 +52,3 @@ else:
         print(f"Cell type: {cell_type}")
         print(matches, '\n')
 print(len(csv.columns))
-
