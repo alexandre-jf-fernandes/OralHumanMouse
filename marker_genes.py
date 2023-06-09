@@ -1,9 +1,8 @@
 import pandas as pd
+import os
 
 #path=input('File?')
 csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/Top50genes_Human_Buccal.csv', index_col='Unnamed: 0')
-
-
 marker_genes={
          'Epithelial cells': ['LGALS7', 'KRT5', 'KRT14', 'PERP', 'SFN', 'EPCAM', 'KRT19', 'PERP', 'KRT8', 'KRT18'], 
          'Fibroblasts': ['PTN', 'DCN', 'LUM', 'COL3A1', 'THY1', 'PDGFRA', 'COL1A1', 'GSN', 'MFAP5', 'APCDD1', 'POSTN'], 
@@ -26,29 +25,34 @@ marker_genes_mouse={
         'Chondrocytes':['Sox5','Sox6','Sox9','Col2a1','Col9a3','Pdgfra','Mia'],
         'Schwann cells': ['Mpz','Plp1','Sox10','Cryab','Mal'],
         'Salivary gland cells':['Muc5b','Cd24a','Krt8','Krt18','Bpifb2','Bpifa2',]}
+marker_genes_mouse_specific={
+    'Mast cells':['Cma1','Ms4a2','Tpsab1','Tpsb2'],
+    'Macrophages':['Ptprc','C1qc','C1qa','C1qb','Folr2','Apoe','Tyrobp','Cd14','Cd163','Cd68','Fcgr2a','Csf1r'],
+    'Muscle early (progenitors)':['Myod1','Myf5','Pax7','Actc1','Pax3','Tnnt1','Ntf3','Chrna1'],
+    'Muscle mid (starting to differentiate)':['Myog','Actc1','Chrnd','Chrng','Myod1','Chrna1','Des'],
+    'Muscle late':['Des','Tnnc1','Tnnc2'],
+    'Vascular smooth muscle':['Tagln'],
+    'Pericytes':['Rgs5','Notch3','Pdgfrb'],
+    'Vascular endothelial cells':['Flt1','Pecam1','Tie1','Crip2','Entpd1'],
+    'Platelets':['Pf4','Ppbp','Gp9','Pecam1'],
+    'Lymph vessel cells':['Pecam1','Flt4','Lyve1','Prox1','Pdpn','Ccl21','Tff3','Mmrn1']}
 
 
 epi_list={
-    'Proliferative':['Top2a','Mki67','Cdc20','Tp2','Ccdc3','Gmnn'],
-    'Basal cells':['Cxcl14','Krt19','Col7a1','Dsc2','Dsc3','Krt6a','Krt5','Krt14','Krt16','Cdh3','Cd44','Krt15','Itgb4','Col17a1','Col17a2'],
-    'Myoepithelial ':['Acta2','Tgln'],
-    'Luminal':['Xbp1','Upk3a','Upk3b','Upk2','Upk1a','Upk1b','Pparg','Krt20','Gata3','Foxa1','Fgfr3','Erbb3','Erbb2','Cyp2j2','Snx31'],
-    'Proliferative':['Ki67','Krt13','Adam','Odam','Krt76','Krt1','Krt2','Krt4','Krt23','Krt6a','Krt6b','Krtdap'],
-    'Quiscent region':['Lrig1','Sox2','Sox9'],
-    'Suprabasal':['Lgfbp5','Krt23'],
-    'stem cells':['Bmi1','Ascl2','Tfcp2l1','Procr','Patz1'],
-    'Neuroglia':['Sox10','Plp1','Gfap','S100b'],
-    'Cycling cells':['Lor','Flg','Itga6','Wnt3a','Wnt10a','Wnt4','Sbsn','Dmkn','Lgr6','Gli1','Lef1']}
+    'Proliferative cell':['Top2a','Mki67','Cdc20','Tp2','Ccdc3','Gmnn'],
+    'Basal cells':['Krt5','Krt14','Lamb3','Krt15','Krt16','Igfbp5','Bmi1','Sox2','Lrig1','Gli1'],
+    'Suprabasal cells':['Krt13','Lor','Flg','Sbsn','Krt76','Krt2','Odam','Krt6a','Krt1','Krt10','Krt2','Tspan8']}
 
-type_csv=input('The csv is from human? y or another key')
+type_csv=input('The csv is from human? y or another key ')
 if type_csv == 'y':
     for cell_type, genes in marker_genes.items():
         matches = csv.columns[csv.isin(genes).any(axis=0)]
         print(f"Cell type: {cell_type}")
         print(matches, '\n')
+
 else:
     for cell_type, genes in marker_genes_mouse.items():
         matches = csv.columns[csv.isin(genes).any(axis=0)]
         print(f"Cell type: {cell_type}")
         print(matches, '\n')
-print(len(csv.columns))
+print('number of clusters',len(csv.columns))
