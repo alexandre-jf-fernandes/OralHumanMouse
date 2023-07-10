@@ -24,7 +24,7 @@ marker_genes_mouse={
         'Erythrocytes': ['Hbe1','Hbz','Hbg2','Hbg1','Hba2','Hba1','Mt1g','Alas2'], 
         'Chondrocytes':['Sox5','Sox6','Sox9','Col2a1','Col9a3','Pdgfra','Mia'],
         'Schwann cells': ['Mpz','Plp1','Sox10','Cryab','Mal'],
-        'Salivary gland cells':['Muc5b','Cd24a','Krt8','Krt18','Bpifb2','Bpifa2',]}
+        'Salivary gland cells':['Muc5b','Cd24a','Krt8','Krt18','Bpifb2','Bpifa2']}
 marker_genes_mouse_specific={
     'Mast cells':['Cma1','Ms4a2','Tpsab1','Tpsb2'],
     'Macrophages':['Ptprc','C1qc','C1qa','C1qb','Folr2','Apoe','Tyrobp','Cd14','Cd163','Cd68','Fcgr2a','Csf1r'],
