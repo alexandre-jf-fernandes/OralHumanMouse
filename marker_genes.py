@@ -2,9 +2,9 @@ import pandas as pd
 import os
 
 #path=input('File?')
-csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/Top50genes_Human_Buccal.csv', index_col='Unnamed: 0')
+csv=pd.read_csv('/Users/alexandrefernandes/Library/CloudStorage/OneDrive-UniversidadedeLisboa/Thesis/human/buccal/gene_table.csv', index_col='Unnamed: 0')
 marker_genes={
-         'Epithelial cells': ['LGALS7', 'KRT5', 'KRT14', 'PERP', 'SFN', 'EPCAM', 'KRT19', 'PERP', 'KRT8', 'KRT18'], 
+         'Epithelial cells': ['LGALS7', 'KRT5', 'KRT14', 'KRT15', 'S100A2', 'CSTA','SPRR1B','PERP', 'SFN', 'EPCAM', 'KRT19', 'PERP', 'KRT8', 'KRT18', "BMI1", 'COL4A1', 'LRIG1', 'KRT76', 'TP63'], 
          'Fibroblasts': ['PTN', 'DCN', 'LUM', 'COL3A1', 'THY1', 'PDGFRA', 'COL1A1', 'GSN', 'MFAP5', 'APCDD1', 'POSTN'], 
          'Immune cells': ['PTPRC', 'CD52', 'CD74', 'CD68', 'TYROBP', 'SRGN'], 
          'Vascular cells': ['PECAM1', 'TIE1', 'ENTPD1', 'FLT4'], 
